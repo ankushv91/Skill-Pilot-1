@@ -5,6 +5,8 @@ name = "pypi"
 
 [packages]
 fastapi = "*"
+email-validator = "*"
+sqlalchemy = "*"
 uvicorn = {extras = ["standard"], version = "*"}
 
 [dev-packages]

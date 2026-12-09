@@ -27,11 +27,17 @@ python -m pipenv sync --dev
 python -m pipenv run python scripts/run.py
 ```
 
-The API listens on <http://127.0.0.1:8000>. The root endpoint (`GET /`) returns:
+The API listens on <http://127.0.0.1:8000>. The registration endpoint accepts a
+name and email and stores the user in a local SQLite database. A simulated
+welcome email is scheduled after successful registration:
+
+`POST /register`
 
 ```json
-{"message": "Hello, world!"}
+{"name": "Ada Lovelace", "email": "ada@example.com"}
 ```
+
+The root endpoint (`GET /`) returns `{"message": "Hello, world!"}`.
 
 FastAPI's interactive API documentation is available at <http://127.0.0.1:8000/docs>.
 
