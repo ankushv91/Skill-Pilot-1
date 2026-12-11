@@ -8,7 +8,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.main import app
-from app.models import User
+from app.models import Order, User
 
 
 @pytest.fixture
@@ -87,3 +87,18 @@ def test_register_user_rejects_invalid_email(client: TestClient) -> None:
     )
 
     assert response.status_code == 422
+
+
+def test_order_relationship_links_order_to_user(
+    test_db: sessionmaker[Session],
+) -> None:
+    with test_db() as db:
+        user = User(name="Ada Lovelace", email="ada@example.com")
+        order = Order()
+        user.orders.append(order)
+        db.add(user)
+        db.commit()
+
+        assert order.user_id == user.id
+        assert order.user.id == user.id
+        assert db.query(Order).filter_by(user_id=user.id).one() is order

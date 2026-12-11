@@ -47,6 +47,19 @@ FastAPI's interactive API documentation is available at <http://127.0.0.1:8000/d
 python -m pipenv run pytest
 ```
 
+## Database migrations
+
+Alembic uses `DATABASE_URL` for migrations. Set it to the PostgreSQL database
+URL, then generate and review a migration before applying it:
+
+```powershell
+$env:DATABASE_URL = "postgresql+asyncpg://USER:PASSWORD@localhost:5432/DB_NAME"
+python -m pipenv run alembic revision --autogenerate -m "describe schema change"
+python -m pipenv run alembic upgrade head
+```
+
+The application itself continues to use its local SQLite database by default.
+
 ## Project layout
 
 ```text
